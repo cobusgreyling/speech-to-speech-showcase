@@ -1,0 +1,22 @@
+# NVIDIA Linux or Windows conversation. The language model is the Transformers
+# build of Qwen3.5-4B. Budget about 24 GB of VRAM. On Linux, install
+# libportaudio2 and libsndfile1 first. If Qwen3-TTS fails looking for a CUDA
+# library, follow SELF-HELP.md before you edit this file.
+#
+#   speech-to-speech local -f examples/linux.yaml
+
+schema_version: 1
+
+blocks:
+  vad: {kind: vad, backend: silero}
+  stt: {kind: stt, backend: parakeet-tdt}
+  llm:
+    kind: llm
+    backend: transformers
+    settings:
+      model_name: Qwen/Qwen3.5-4B
+  tts: {kind: tts, backend: qwen3}
+
+pipelines:
+  workstation:
+    stages: {vad: vad, stt: stt, llm: llm, tts: tts}

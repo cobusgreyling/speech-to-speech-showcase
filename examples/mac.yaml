@@ -1,0 +1,32 @@
+# Apple Silicon conversation. Recognition, the language model, and the voice
+# all stay on the Mac. Budget about 16 GB of unified memory.
+#
+#   speech-to-speech local -f examples/mac.yaml
+#
+# YAML names every backend. A bare `speech-to-speech local` picks them for you;
+# a file does not. Unknown settings fail validation, so this file only sets
+# fields documented for schema_version 1.
+
+schema_version: 1
+
+blocks:
+  vad: {kind: vad, backend: silero}
+  stt: {kind: stt, backend: parakeet-tdt}
+  llm:
+    kind: llm
+    backend: mlx-lm
+    settings:
+      model_name: mlx-community/Qwen3.5-4B-4bit
+  tts:
+    kind: tts
+    backend: qwen3
+    # Pin a CustomVoice speaker by uncommenting the settings block.
+    # The CLI form is: --qwen3_tts_speaker Ryan
+    # settings:
+    #   qwen3_tts_speaker: Ryan
+
+pipelines:
+  mac:
+    options:
+      mac_optimal_settings: true
+    stages: {vad: vad, stt: stt, llm: llm, tts: tts}

@@ -1,0 +1,16 @@
+Speech-to-Speech Field Guide
+Copyright 2026 Cobus Greyling
+
+This project is licensed under the Apache License, Version 2.0.
+You can obtain a copy of the license in the LICENSE file.
+
+This repository is an independent guide. It is not affiliated with,
+maintained by, or endorsed by Hugging Face.
+
+The speech-to-speech pipeline, its model weights, and its documentation
+remain with their own authors and licenses:
+
+https://github.com/huggingface/speech-to-speech
+
+If you use the pipeline, cite the component models you actually run.
+The upstream README lists citations for the default stack.
